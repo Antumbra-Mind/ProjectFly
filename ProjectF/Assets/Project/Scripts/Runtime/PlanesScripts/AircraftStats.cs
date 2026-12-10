@@ -52,8 +52,8 @@ public class AircraftStats : MonoBehaviour
                 WingSpan = 8.6f;
                 OswaldEfficiency = 0.75f;
                 AirBrakePower = 0.3f; //Сила повітряного тормозу
-                GroundBrakePower = 10f; //Сила Наземного тормощу        
-                _MaxYawAngVel = 50f;
+                GroundBrakePower = 100f; //Сила Наземного тормощу        
+                _MaxYawAngVel = 35f;
                 _MaxPitchUpAngVel = 90f;
                 _MaxPitchDownAngVel = 45f;
                 _MaxRollAngVel = 75f;

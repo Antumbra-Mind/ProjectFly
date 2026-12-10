@@ -28,6 +28,15 @@ public class AircraftPhisics : MonoBehaviour
         controler = GetComponent<AircraftControler>();
         stats = GetComponent<AircraftStats>();
     }
+    //Тест скрипт(Показує центр масси)
+    private void OnDrawGizmos()
+    {
+        Rigidbody body = GetComponent<Rigidbody>();
+        if (body == null) return;
+
+        Gizmos.color = Color.green;
+        Gizmos.DrawSphere(transform.TransformPoint(body.centerOfMass), 0.25f);
+    }
 
     private void FixedUpdate()
     {
@@ -122,6 +131,8 @@ public class AircraftPhisics : MonoBehaviour
                     IsStalling = false;
             }
 
+
         }
+
     }
 }
