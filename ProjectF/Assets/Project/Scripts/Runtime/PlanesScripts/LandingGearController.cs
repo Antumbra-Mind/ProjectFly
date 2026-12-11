@@ -1,11 +1,14 @@
 using UnityEngine;
+using UnityEngine.Windows;
 using static AircraftGroundMovement;
 
 public class LandingGearController : MonoBehaviour
 {
+    private const float WakeMotorTorque = 0.0001f;
     private AircraftInput Ainput;
     private AircraftGroundMovement groundmove;
     private AircraftStats stats;
+    private float currentSteerAngle;
     [HideInInspector]
     public Rigidbody rb;
 
@@ -13,17 +16,14 @@ public class LandingGearController : MonoBehaviour
     public WheelCollider BackLeftGear;
     public WheelCollider BackRightGear;
 
-    [Header("Налаштування руління від швидкості")]
-    [Tooltip("Максимальний кут повороту на місці (м/с -> 0)")]
-    public float maxLowSpeedSteer = 28f;
-    [Tooltip("Максимальний кут повороту на високій швидкості розгону")]
-    public float maxHighSpeedSteer = 4f;
-    [Tooltip("Швидкість (м/с), при якій кут падає до мінімуму (25 м/с ≈ 90 км/год)")]
-    public float highSpeedThreshold = 25f;
-    [Tooltip("Швидкість повороту самої передньої стійки (град/сек)")]
+    public AnimationCurve steerAngleCurve = new AnimationCurve(
+        new Keyframe(0f, 52f),
+        new Keyframe(7f, 38f),
+        new Keyframe(18f, 15f),
+        new Keyframe(45f, 4f));
     public float steerSpeed = 60f;
+    public float deadzone = 0.05f;
 
-    private float _currentSteerAngle;
 
     private void Awake()
     {
@@ -35,44 +35,59 @@ public class LandingGearController : MonoBehaviour
 
     private void FixedUpdate()
     {
-        float targetSteer = 0f;
+        bool IsTaxiActive = IsTaxiEnabled();
+        float targetSteer = IsTaxiActive ? CalcultargetSteer() : 0f;
+        BrakesAndTorque(IsTaxiActive);
+        ApplySmoothSteering(targetSteer);
+    }
 
-        if (groundmove.CurrentState == AircraftState.Taxi && !groundmove.IsTransitioning)
-        {
-            // Обчислюємо поточну швидкість літака в м/с
-            float speed = rb != null ? rb.linearVelocity.magnitude : 0f;
-            float speedFactor = Mathf.Clamp01(speed / highSpeedThreshold);
+    //Метод на перевірку чи Літак на землі
+    private bool IsTaxiEnabled()
+    {
+        return groundmove != null && groundmove.CurrentState == AircraftState.Taxi && !groundmove.IsTransitioning;
+    }
 
-            // На місці ~28°, на розгоні плавно зменшуємо до ~4°
-            float allowedSteer = Mathf.Lerp(maxLowSpeedSteer, maxHighSpeedSteer, speedFactor);
-            targetSteer = Ainput.Taxi * allowedSteer;
+    //Метод на вирахування руху літака по X&Z Щоб не вираховувати швидкість по Y. В минулих розрухунках ця помилка була
+    private float GHorizontSpeed()
+    {
+        if (rb == null) return 0f;
 
-            float brakeForce = Ainput.Brake ? stats.BrakePower : 0f;
-            float wakeTorque = Ainput.Brake ? 0f : 0.0001f;
+        Vector3 flatVelocity = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
+        return flatVelocity.magnitude;
 
-            FrontGear.brakeTorque = 0f;
-            FrontGear.motorTorque = wakeTorque;
+    }
 
-            BackLeftGear.brakeTorque = brakeForce;
-            BackRightGear.brakeTorque = brakeForce;
+    //Обмеження швидкості повороту шасі по кривій
 
-            BackLeftGear.motorTorque = wakeTorque;
-            BackRightGear.motorTorque = wakeTorque;
-        }
-        else
-        {
-            FrontGear.brakeTorque = 0f;
-            FrontGear.motorTorque = 0.0001f;
+    private float CalcultargetSteer()
+    {
+        if (Ainput == null) return 0f;
 
-            BackLeftGear.brakeTorque = 0f;
-            BackRightGear.brakeTorque = 0f;
+        float rawInput = Mathf.Abs(Ainput.Taxi) < deadzone ? 0f : Ainput.Taxi;
+        float allowSteer = steerAngleCurve.Evaluate(GHorizontSpeed());
+        return rawInput * allowSteer;
+    }
 
-            BackLeftGear.motorTorque = 0.0001f;
-            BackRightGear.motorTorque = 0.0001f;
-        }
+    //Робота з шасі та гальмами
+    private void BrakesAndTorque(bool isTaxiActive)
+    {
+        bool isBrake = isTaxiActive && Ainput != null && Ainput.Brake;
+        float brakeForce = (isBrake && stats != null) ? stats.GroundBrakePower : 0f;
+        float motorTorque = isBrake ? 0f : WakeMotorTorque;
 
-        // Плавна зміна кута самого фізичного WheelCollider, щоб не було ударного імпульсу в PhysX
-        _currentSteerAngle = Mathf.MoveTowards(_currentSteerAngle, targetSteer, steerSpeed * Time.fixedDeltaTime);
-        FrontGear.steerAngle = _currentSteerAngle;
+        FrontGear.brakeTorque = 0f;
+        FrontGear.motorTorque = motorTorque;
+
+        BackLeftGear.brakeTorque = brakeForce;
+        BackRightGear.brakeTorque = brakeForce;
+
+        BackLeftGear.motorTorque = motorTorque;
+        BackRightGear.motorTorque = motorTorque;
+    }
+
+    private void ApplySmoothSteering(float targetSteer)
+    {
+        currentSteerAngle = Mathf.MoveTowards(currentSteerAngle, targetSteer, steerSpeed * Time.fixedDeltaTime);
+        FrontGear.steerAngle = currentSteerAngle;
     }
 }

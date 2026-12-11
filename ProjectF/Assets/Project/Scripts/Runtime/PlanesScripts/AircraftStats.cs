@@ -36,7 +36,6 @@ public class AircraftStats : MonoBehaviour
     public float KdPitch;
     public float KdRoll;
     public float KdYaw;
-    public float BrakePower = 50000f;
 
 
     private void Awake()
@@ -52,7 +51,7 @@ public class AircraftStats : MonoBehaviour
                 WingSpan = 8.6f;
                 OswaldEfficiency = 0.75f;
                 AirBrakePower = 0.3f; //Сила повітряного тормозу
-                GroundBrakePower = 100f; //Сила Наземного тормощу        
+                GroundBrakePower = 10000f; //Сила Наземного тормощу        
                 _MaxYawAngVel = 35f;
                 _MaxPitchUpAngVel = 90f;
                 _MaxPitchDownAngVel = 45f;

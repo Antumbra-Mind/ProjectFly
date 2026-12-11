@@ -93385,10 +93385,50 @@ MonoBehaviour:
   FrontGear: {fileID: 8169692758329119336}
   BackLeftGear: {fileID: 6301409347203404346}
   BackRightGear: {fileID: 3676529091260857007}
-  maxLowSpeedSteer: 28
-  maxHighSpeedSteer: 4
-  highSpeedThreshold: 25
+  steerAngleCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 52
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 7
+      value: 38
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 18
+      value: 15
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 45
+      value: 4
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
   steerSpeed: 60
+  deadzone: 0.05
 --- !u!1 &2103983970027402188
 GameObject:
   m_ObjectHideFlags: 0
@@ -93546,7 +93586,7 @@ MonoBehaviour:
     currentSpinAngle: 0
     initialWheelLocalRot: {x: 0, y: 0, z: 0, w: 0}
   frontSteerLocalAxis: {x: 0, y: 1, z: 0}
-  visualSteerMultiplier: 0.45
+  visualSteerMultiplier: 1
   frontSteerSmoothSpeed: 8
   invertFrontSteer: 0
   gripenAnimator: {fileID: 969127653010628213}
@@ -93736,7 +93776,7 @@ WheelCollider:
     m_ExtremumValue: 1
     m_AsymptoteSlip: 0.5
     m_AsymptoteValue: 0.75
-    m_Stiffness: 0.7
+    m_Stiffness: 0.44
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -94131,7 +94171,7 @@ Transform:
   m_GameObject: {fileID: 1371147269198380880}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.008, y: -0.892, z: 2.995}
+  m_LocalPosition: {x: 0.009, y: -1.081, z: 2.9242}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -94352,7 +94392,7 @@ Transform:
   m_GameObject: {fileID: 6436223196526354111}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.1265022, y: -0.711, z: -2.2353911}
+  m_LocalPosition: {x: 1.2, y: -0.877, z: -2.243}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -94607,7 +94647,7 @@ Transform:
   m_GameObject: {fileID: 9058234177733251061}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.127, y: -0.71, z: -2.226}
+  m_LocalPosition: {x: -1.125, y: -0.878, z: -2.243}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -94751,7 +94791,7 @@ WheelCollider:
     m_ExtremumValue: 1
     m_AsymptoteSlip: 0.5
     m_AsymptoteValue: 0.75
-    m_Stiffness: 0.7
+    m_Stiffness: 0.44
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -95724,7 +95764,6 @@ MonoBehaviour:
   KdPitch: 0
   KdRoll: 0
   KdYaw: 0
-  BrakePower: 50000
 --- !u!95 &7597150106902980681
 Animator:
   serializedVersion: 7
@@ -95802,11 +95841,11 @@ WheelCollider:
     m_AsymptoteValue: 0.5
     m_Stiffness: 0.8
   m_SidewaysFriction:
-    m_ExtremumSlip: 0.2
-    m_ExtremumValue: 1
-    m_AsymptoteSlip: 0.5
-    m_AsymptoteValue: 0.75
-    m_Stiffness: 0.5
+    m_ExtremumSlip: 0.45
+    m_ExtremumValue: 1.2
+    m_AsymptoteSlip: 0.9
+    m_AsymptoteValue: 0.9
+    m_Stiffness: 1.49
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
