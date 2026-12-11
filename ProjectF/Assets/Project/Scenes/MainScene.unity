@@ -93429,6 +93429,7 @@ MonoBehaviour:
     m_RotationOrder: 4
   steerSpeed: 60
   deadzone: 0.05
+  motorTorque: 0
 --- !u!1 &2103983970027402188
 GameObject:
   m_ObjectHideFlags: 0
@@ -93758,13 +93759,13 @@ WheelCollider:
   m_Center: {x: 0, y: 0, z: 0}
   m_Radius: 0.38
   m_SuspensionSpring:
-    spring: 160000
-    damper: 25000
-    targetPosition: 0.5
-  m_SuspensionDistance: 0.3
+    spring: 145000
+    damper: 20000
+    targetPosition: 0.05
+  m_SuspensionDistance: 0.35
   m_ForceAppPointDistance: 0
   m_Mass: 50
-  m_WheelDampingRate: 0.15
+  m_WheelDampingRate: 1
   m_ForwardFriction:
     m_ExtremumSlip: 0.4
     m_ExtremumValue: 1
@@ -93776,7 +93777,7 @@ WheelCollider:
     m_ExtremumValue: 1
     m_AsymptoteSlip: 0.5
     m_AsymptoteValue: 0.75
-    m_Stiffness: 0.44
+    m_Stiffness: 0.9
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -94773,13 +94774,13 @@ WheelCollider:
   m_Center: {x: 0, y: 0, z: 0}
   m_Radius: 0.38
   m_SuspensionSpring:
-    spring: 160000
-    damper: 25000
-    targetPosition: 0.5
-  m_SuspensionDistance: 0.3
+    spring: 145000
+    damper: 20000
+    targetPosition: 0.05
+  m_SuspensionDistance: 0.35
   m_ForceAppPointDistance: 0
   m_Mass: 50
-  m_WheelDampingRate: 0.15
+  m_WheelDampingRate: 1
   m_ForwardFriction:
     m_ExtremumSlip: 0.4
     m_ExtremumValue: 1
@@ -94791,7 +94792,7 @@ WheelCollider:
     m_ExtremumValue: 1
     m_AsymptoteSlip: 0.5
     m_AsymptoteValue: 0.75
-    m_Stiffness: 0.44
+    m_Stiffness: 0.9
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -95827,13 +95828,13 @@ WheelCollider:
   m_Center: {x: 0, y: 0, z: 0}
   m_Radius: 0.23
   m_SuspensionSpring:
-    spring: 160000
-    damper: 25000
-    targetPosition: 0.5
-  m_SuspensionDistance: 0.3
+    spring: 135000
+    damper: 20000
+    targetPosition: 0.05
+  m_SuspensionDistance: 0.35
   m_ForceAppPointDistance: 0
   m_Mass: 50
-  m_WheelDampingRate: 0.15
+  m_WheelDampingRate: 1
   m_ForwardFriction:
     m_ExtremumSlip: 0.4
     m_ExtremumValue: 1
@@ -95845,7 +95846,7 @@ WheelCollider:
     m_ExtremumValue: 1.2
     m_AsymptoteSlip: 0.9
     m_AsymptoteValue: 0.9
-    m_Stiffness: 1.49
+    m_Stiffness: 1.25
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
