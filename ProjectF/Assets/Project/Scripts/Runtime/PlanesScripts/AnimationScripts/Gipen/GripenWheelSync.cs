@@ -100,9 +100,14 @@ public class GripenWheelSync : MonoBehaviour
             // 3. ОБЕРТАННЯ КОЛЕСА
             if (strut.wheelSpinBone != null)
             {
-                float degreesPerSecond = strut.collider.rpm * 6f * (strut.invertSpin ? -1f : 1f);
-                strut.currentSpinAngle = (strut.currentSpinAngle + degreesPerSecond * Time.deltaTime) % 360f;
-
+                float forwardSpeed = _rb != null ? Vector3.Dot(_rb.linearVelocity, transform.forward) : 0f;
+                bool isBraking = strut.collider.brakeTorque > 0f;
+                if (strut.collider.isGrounded && !isBraking && Mathf.Abs(forwardSpeed) > 0.01f)
+                {
+                    float wheelRadius = Mathf.Max(0.05f, strut.collider.radius * strut.collider.transform.lossyScale.y);
+                    float degreesPerSecond = (forwardSpeed / wheelRadius) * Mathf.Rad2Deg * (strut.invertSpin ? -1f : 1f);
+                    strut.currentSpinAngle = (strut.currentSpinAngle + degreesPerSecond * Time.deltaTime) % 360f;
+                }
                 Quaternion spinDelta = Quaternion.AngleAxis(strut.currentSpinAngle, strut.spinLocalAxis.normalized);
                 strut.wheelSpinBone.localRotation = strut.initialWheelLocalRot * spinDelta;
             }

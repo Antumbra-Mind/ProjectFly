@@ -23,6 +23,7 @@ public class LandingGearController : MonoBehaviour
         new Keyframe(45f, 4f));
     public float steerSpeed = 60f;
     public float deadzone = 0.05f;
+    public float motorTorque;
 
 
     private void Awake()
@@ -48,7 +49,7 @@ public class LandingGearController : MonoBehaviour
     }
 
     //Метод на вирахування руху літака по X&Z Щоб не вираховувати швидкість по Y. В минулих розрухунках ця помилка була
-    private float GHorizontSpeed()
+    public float GHorizontSpeed()
     {
         if (rb == null) return 0f;
 
@@ -73,7 +74,7 @@ public class LandingGearController : MonoBehaviour
     {
         bool isBrake = isTaxiActive && Ainput != null && Ainput.Brake;
         float brakeForce = (isBrake && stats != null) ? stats.GroundBrakePower : 0f;
-        float motorTorque = isBrake ? 0f : WakeMotorTorque;
+        motorTorque = isBrake ? 0f : WakeMotorTorque;
 
         FrontGear.brakeTorque = 0f;
         FrontGear.motorTorque = motorTorque;

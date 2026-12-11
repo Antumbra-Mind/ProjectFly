@@ -141,9 +141,11 @@ public class GripenRigController : MonoBehaviour
     private Quaternion _rudderBase, _lSlatBase, _rSlatBase, _lBrakeBase, _rBrakeBase;
     private Vector3 _innerPetalsBaseScale, _outerPetalsBaseScale;
     private Vector3[] _petalBaseScales;
+    private float curFrontSteer;
 
     private void Awake()
     {
+
         if (leftCanard) _lCanardBase = leftCanard.localRotation;
         if (rightCanard) _rCanardBase = rightCanard.localRotation;
 
@@ -180,7 +182,6 @@ public class GripenRigController : MonoBehaviour
             _gearAct = flightMap.FindAction("LandingGear");
         }
 
-        controler = GetComponent<AircraftControler>();
     }
 
     private void OnEnable()
@@ -383,4 +384,6 @@ public class GripenRigController : MonoBehaviour
             _ => baseScale * radialMultiplier
         };
     }
+   
+
 }
