@@ -19890,6 +19890,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 305671669}
+  - component: {fileID: 305671670}
   m_Layer: 0
   m_Name: WingLeftOuter
   m_TagString: Untagged
@@ -19912,6 +19913,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 806231434}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &305671670
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 305671668}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ce3fe9d755e454478787e3c964ebc97, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponSlot
+  allowedTypes: 
+  mountPoint: {fileID: 305671669}
+  isLeftCorner: 0
+  currentWeapon: {fileID: 0}
 --- !u!1001 &308919472
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -23757,6 +23774,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 414109170}
+  - component: {fileID: 414109171}
   m_Layer: 0
   m_Name: Left
   m_TagString: Untagged
@@ -23779,6 +23797,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 806231434}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &414109171
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 414109169}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ce3fe9d755e454478787e3c964ebc97, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponSlot
+  allowedTypes: 00000000i
+  mountPoint: {fileID: 414109170}
+  isLeftCorner: 0
+  currentWeapon: {fileID: 11400000, guid: 9a637768a9853be4c955cf10e244497f, type: 2}
 --- !u!1001 &414150851
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -41380,6 +41414,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 806231434}
+  - component: {fileID: 806231435}
   m_Layer: 0
   m_Name: WeaponryPoints
   m_TagString: Untagged
@@ -41409,6 +41444,26 @@ Transform:
   - {fileID: 1695945057}
   m_Father: {fileID: 4964978764383216296}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &806231435
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 806231433}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 593dec680a8683247a04ba801a2d518d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponManager
+  slots:
+  - {fileID: 1208050358}
+  - {fileID: 414109171}
+  - {fileID: 305671670}
+  - {fileID: 1198569837}
+  - {fileID: 2052916024}
+  - {fileID: 1718459966}
+  - {fileID: 1695945058}
 --- !u!1001 &807489379
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -59075,6 +59130,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1198569836}
+  - component: {fileID: 1198569837}
   m_Layer: 0
   m_Name: WingLeftInner
   m_TagString: Untagged
@@ -59097,6 +59153,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 806231434}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1198569837
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1198569835}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ce3fe9d755e454478787e3c964ebc97, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponSlot
+  allowedTypes: 
+  mountPoint: {fileID: 1198569836}
+  isLeftCorner: 0
+  currentWeapon: {fileID: 0}
 --- !u!1001 &1199066664
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -59575,6 +59647,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1208050357}
+  - component: {fileID: 1208050358}
   m_Layer: 0
   m_Name: Right
   m_TagString: Untagged
@@ -59597,6 +59670,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 806231434}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1208050358
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1208050356}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ce3fe9d755e454478787e3c964ebc97, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponSlot
+  allowedTypes: 00000000i
+  mountPoint: {fileID: 1208050357}
+  isLeftCorner: 0
+  currentWeapon: {fileID: 11400000, guid: 9a637768a9853be4c955cf10e244497f, type: 2}
 --- !u!1001 &1208896510
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -77579,6 +77668,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1695945057}
+  - component: {fileID: 1695945058}
   m_Layer: 0
   m_Name: Center
   m_TagString: Untagged
@@ -77601,6 +77691,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 806231434}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1695945058
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1695945056}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ce3fe9d755e454478787e3c964ebc97, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponSlot
+  allowedTypes: 
+  mountPoint: {fileID: 1695945057}
+  isLeftCorner: 0
+  currentWeapon: {fileID: 0}
 --- !u!1001 &1697856434
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -78778,6 +78884,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1718459965}
+  - component: {fileID: 1718459966}
   m_Layer: 0
   m_Name: WingRightOuter
   m_TagString: Untagged
@@ -78800,6 +78907,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 806231434}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1718459966
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1718459964}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ce3fe9d755e454478787e3c964ebc97, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponSlot
+  allowedTypes: 
+  mountPoint: {fileID: 1718459965}
+  isLeftCorner: 0
+  currentWeapon: {fileID: 0}
 --- !u!1001 &1718837082
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -90761,6 +90884,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2052916023}
+  - component: {fileID: 2052916024}
   m_Layer: 0
   m_Name: WingRightInner
   m_TagString: Untagged
@@ -90783,6 +90907,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 806231434}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2052916024
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2052916022}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ce3fe9d755e454478787e3c964ebc97, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponSlot
+  allowedTypes: 
+  mountPoint: {fileID: 2052916023}
+  isLeftCorner: 0
+  currentWeapon: {fileID: 0}
 --- !u!1001 &2053043121
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -95094,7 +95234,7 @@ Transform:
   m_GameObject: {fileID: 5741233339992061970}
   serializedVersion: 2
   m_LocalRotation: {x: -0.0022154814, y: -0.74965245, z: -0.0025094948, w: 0.6618233}
-  m_LocalPosition: {x: -6555.83, y: 500, z: 590.51}
+  m_LocalPosition: {x: -6555.83, y: 7, z: 590.51}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:

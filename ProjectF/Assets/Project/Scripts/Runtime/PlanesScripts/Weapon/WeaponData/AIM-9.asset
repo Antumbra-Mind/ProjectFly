@@ -12,5 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3311d2d30ccf71047b7f326c76d1bad6, type: 3}
   m_Name: AIM-9
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
-  prefab: {fileID: 0}
+  weaponName: AIM-9
+  prefab: {fileID: 3432698871583291311, guid: 17cd6acb9f8b61448a67c1a7ddecd3d0, type: 3}
+  mountOffset: {x: 0, y: 0, z: 0}
+  scale: 3
   Type: 0
