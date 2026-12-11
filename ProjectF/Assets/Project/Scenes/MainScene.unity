@@ -101296,6 +101296,10 @@ PrefabInstance:
       propertyPath: m_Antialiasing
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 1867746562702790911, guid: 2034b8ea91a95934b938058d7e98783e, type: 3}
+      propertyPath: m_TaaSettings.m_FrameInfluence
+      value: 0.100000024
+      objectReference: {fileID: 0}
     - target: {fileID: 2815800783852544632, guid: 2034b8ea91a95934b938058d7e98783e, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -101552,7 +101556,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 8589884905818032180, guid: 236f55a758e4743429f4c51ecf809659, type: 3}
       propertyPath: m_Name
-      value: Global Volume
+      value: Main Global Volume
       objectReference: {fileID: 0}
     - target: {fileID: 8875131468319563590, guid: 236f55a758e4743429f4c51ecf809659, type: 3}
       propertyPath: m_LocalPosition.x
